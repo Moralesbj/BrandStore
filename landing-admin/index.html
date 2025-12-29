@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Moderna - Catálogo</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">Brand<span>Store</span></a>
+            <nav class="main-nav">
+                <a href="#inicio">Inicio</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#beneficios">Beneficios</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#" id="open-cart-btn" class="btn btn-outline small" style="position:relative;">
+                    🛒 <span id="cart-count"
+                        style="background:var(--primary-color); color:white; border-radius:50%; padding:2px 6px; font-size:0.7rem; position:absolute; top:-5px; right:-5px;">0</span>
+                </a>
+                <a href="#contacto" class="btn btn-primary">Contáctanos</a>
+                <a href="login.html" class="btn btn-outline small">Admin</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container hero-content">
+            <h1 id="hero-title">Descubre Productos <br><span>Exclusivos</span></h1>
+            <p id="hero-subtitle">Calidad premium y diseño moderno para tu estilo de vida. Explora nuestra nueva
+                colección.</p>
+            <a href="#catalogo" id="hero-cta" class="btn btn-primary btn-lg">Ver Colección</a>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalogo" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+
+            <div class="catalog-layout">
+                <!-- Sidebar Filters -->
+                <aside class="catalog-sidebar">
+                    <div class="filter-group">
+                        <h3>Categorías</h3>
+                        <ul id="category-filters">
+                            <li><button class="filter-btn active" data-category="all">Todas</button></li>
+                            <!-- Dynamic categories will appear here -->
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Product Grid -->
+                <div id="catalog-grid" class="catalog-grid">
+                    <div class="loader">Cargando productos...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="section bg-light">
+        <div class="container about-container">
+            <div class="about-text">
+                <h2>Sobre Nosotros</h2>
+                <p>Somos una tienda comprometida con la excelencia y el diseño. Seleccionamos cuidadosamente cada
+                    producto para ofrecerte solo lo mejor del mercado.</p>
+                <p>Nuestra misión es transformar tu experiencia de compra con productos innovadores y un servicio al
+                    cliente inigualable.</p>
+            </div>
+            <div class="about-image">
+                <div class="placeholder-box">Imagen Nosotros</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="beneficios" class="section">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegirnos?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="icon">🚀</div>
+                    <h3>Envío Rápido</h3>
+                    <p>Recibe tus productos en tiempo récord y con total seguridad.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">💎</div>
+                    <h3>Calidad Premium</h3>
+                    <p>Solo trabajamos con materiales de primera categoría.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🛡️</div>
+                    <h3>Garantía Total</h3>
+                    <p>Compra con confianza, respaldamos cada venta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>¿Listo para renovar tu estilo?</h2>
+            <p>Únete a miles de clientes satisfechos hoy mismo.</p>
+            <a href="#catalogo" class="btn btn-white btn-lg">Comprar Ahora</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>BrandStore</h3>
+                <p>Tu tienda de confianza para productos modernos.</p>
+                <div class="social-links">
+                    <a href="#">FB</a>
+                    <a href="#">IG</a>
+                    <a href="#">TW</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="login.html">Acceso Admin</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>info@brandstore.com</p>
+                <p>+1 234 567 890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BrandStore. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- CART SIDEBAR -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Carrito</h3>
+            <span id="close-cart" class="close-btn">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Items go here -->
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cart-total">$0</span>
+            </div>
+            <button id="btn-checkout" class="btn btn-primary btn-block">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content detail-content">
+            <span class="close-modal detail-close">&times;</span>
+            <div class="detail-grid">
+                <div class="detail-image">
+                    <img id="detail-img" src="" alt="">
+                </div>
+                <div class="detail-info">
+                    <span id="detail-category" class="product-category"></span>
+                    <h2 id="detail-title"></h2>
+                    <p id="detail-price" class="product-price"></p>
+                    <p id="detail-desc" class="product-desc"></p>
+                    <div class="detail-actions">
+                        <button id="detail-add-btn" class="btn btn-primary">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content checkout-content">
+            <div class="modal-header">
+                <h2>Finalizar Compra</h2>
+                <span class="close-modal checkout-close">&times;</span>
+            </div>
+            <form id="checkout-form" class="checkout-form">
+                <div class="form-section">
+                    <h3>1. Datos de Envío</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" id="cx-name" required placeholder="Juan Pérez">
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="tel" id="cx-phone" required placeholder="300 123 4567">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección de Entrega</label>
+                        <input type="text" id="cx-address" required placeholder="Calle 123 # 45-67, Ciudad">
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico (Opcional)</label>
+                        <input type="email" id="cx-email" placeholder="juan@ejemplo.com">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>2. Método de Pago</h3>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="contraentrega" checked>
+                            <span class="p-card">💵 Pago Contra Entrega</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="transferencia">
+                            <span class="p-card">🏦 Transferencia Bancaria</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="checkout-summary">
+                    <p>Total a Pagar: <strong id="checkout-total-display">$0</strong></p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Confirmar Pedido</button>
+            </form>
+        </div>
+    </div>
+    <!-- Firebase SDKs (Compat version for simplicity in vanilla JS without bundler, or Modular via CDN maps - standard cdn script tags are easier for beginner setups but Module is User Request implied 
+         User requested: "JavaScript (o TypeScript si es posible) Sin frameworks".
+         I will use ES Modules via script type="module".
+    -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/catalogo.js"></script>
+    <script type="module" src="js/carrito.js"></script>
+    <script type="module" src="js/checkout.js"></script>
+    <script type="module" src="js/cms-loader.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+
+</html>
